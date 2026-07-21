@@ -5,6 +5,7 @@ import { type ReactNode, useEffect } from "react";
 const navItems = [
   { label: "Work", href: "#work" },
   { label: "Tech", href: "#tech" },
+  { label: "Vidorahub", href: "#vidorahub" },
   { label: "Services", href: "#services" },
   { label: "About", href: "#timeline" },
 ];
@@ -24,6 +25,24 @@ const techStacks = [
     icon: "neurology",
     title: "AI Stack",
     items: ["PyTorch / LangChain", "HuggingFace / OpenAI", "Pinecone / Weaviate"],
+  },
+];
+
+const vidorahubProducts = [
+  {
+    title: "Vidorahub",
+    href: "https://www.vidorahub.com",
+    copy: "The main Vidorahub platform for discovering the company, its products, and the AI-first ecosystem being built for creators, teams, and businesses.",
+  },
+  {
+    title: "About Vidorahub",
+    href: "https://about.vidorahub.com",
+    copy: "A dedicated home for Vidorahub's story, mission, founder vision, and the product direction behind the wider Vidorahub universe.",
+  },
+  {
+    title: "Vidorahub Studio",
+    href: "https://studio.vidorahub.com",
+    copy: "A creative product studio focused on building modern digital experiences, AI-powered tools, and full-stack products from idea to launch.",
   },
 ];
 
@@ -101,20 +120,20 @@ const services = [
 
 const timeline = [
   {
-    year: "2023 - Present",
-    title: "Founder & Lead Engineer",
-    copy: "Stealth AI Startup. Building infrastructure for the next generation of autonomous digital labor.",
+    year: "2026 - Present",
+    title: "Founder, Vidorahub & Lead Engineer",
+    copy: "Building Vidorahub's AI-first product ecosystem, from full-stack platforms to creative studio experiences.",
   },
   {
-    year: "2021 - 2024",
+    year: "2023 - 2026",
     title: "B.Tech CS Engineering",
     copy: "Specializing in Artificial Intelligence and High Performance Computing. 9.8 CGPA.",
   },
-  {
-    year: "2020",
-    title: "First AI Deployment",
-    copy: "Launched an automated computer vision tool for defect detection in industrial manufacturing.",
-  },
+  // {
+  //   year: "2020",
+  //   title: "First AI Deployment",
+  //   copy: "Launched an automated computer vision tool for defect detection in industrial manufacturing.",
+  // },
 ];
 
 function Icon({ name, className = "" }: { name: string; className?: string }) {
@@ -335,7 +354,7 @@ export default function Home() {
             ADITYA
           </h1>
           <p className="mb-12 font-mono text-sm uppercase tracking-[0.3em] text-primary opacity-80 md:text-base">
-            B.Tech CS Engineer | AI Engineer | Founder
+            Product Engineer | Full Stack AI Engineer | Founder Vidorahub
           </p>
           <a className="glass-panel magnetic-effect group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-primary/20 px-10 py-4" href="#work">
             <span className="relative z-10 font-mono text-sm uppercase tracking-widest text-on-surface">Explore Work</span>
@@ -351,8 +370,8 @@ export default function Home() {
       <section className="reveal mx-auto max-w-container-max px-margin-mobile py-section-gap md:px-section-gap" id="tech">
         <div className="mb-20 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <span className="mb-4 block font-mono text-xs uppercase tracking-[0.4em] text-primary">Core Ecosystem</span>
-            <h2 className="text-headline-xl font-bold tracking-tight text-on-surface">Technology Universe</h2>
+            {/* <span className="mb-4 block font-mono text-xs uppercase tracking-[0.4em] text-primary">Core Ecosystem</span> */}
+      <h2 className="text-headline-xl font-bold tracking-tight text-on-surface">Tech used</h2>
           </div>
           <p className="max-w-md font-mono text-sm leading-relaxed text-on-surface-variant">
             A curated selection of specialized tools and frameworks engineered for high-performance AI integration and scalable architecture.
@@ -375,6 +394,37 @@ export default function Home() {
               </ul>
             </article>
           ))}
+        </div>
+
+        <div className="reveal mt-[120px]" id="vidorahub">
+          <div className="mb-16 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+            <div>
+              <span className="mb-4 block font-mono text-xs uppercase tracking-[0.4em] text-primary">Founder Ecosystem</span>
+              <h2 className="text-headline-xl font-bold tracking-tight text-on-surface">Vidorahub Products</h2>
+            </div>
+            <p className="max-w-md font-mono text-sm leading-relaxed text-on-surface-variant">
+              A growing product universe built around practical AI, full-stack engineering, and launch-ready digital experiences.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
+            {vidorahubProducts.map((product) => (
+              <article key={product.href} className="glass-panel cyber-border flex h-full flex-col rounded-xl p-8">
+                <div className="mb-8 flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container">
+                  <Icon name="hub" className="text-primary" />
+                </div>
+                <h3 className="mb-5 text-3xl font-semibold text-on-surface">{product.title}</h3>
+                <p className="mb-8 flex-grow font-mono text-sm leading-relaxed text-on-surface-variant">{product.copy}</p>
+                <a
+                  className="magnetic-effect inline-flex items-center justify-center rounded-full bg-on-surface px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-surface transition-transform hover:scale-105"
+                  href={product.href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Visit Website
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -408,7 +458,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-container-max bg-primary-container/30 px-margin-mobile py-section-gap md:px-section-gap" id="work">
+      {/* <section className="mx-auto max-w-container-max bg-primary-container/30 px-margin-mobile py-section-gap md:px-section-gap" id="work">
         <div className="reveal mb-32">
           <span className="mb-4 block font-mono text-xs uppercase tracking-[0.5em] text-primary">Portfolio</span>
           <h2 className="text-display-mobile font-extrabold tracking-tight text-on-surface md:text-display">FEATURED CASE STUDIES</h2>
@@ -453,7 +503,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </section>
+      </section> */}
 
       <section className="mx-auto max-w-container-max bg-surface-dim/40 px-margin-mobile py-section-gap md:px-section-gap" id="services">
         <div className="reveal mb-24 text-center">
@@ -529,7 +579,7 @@ export default function Home() {
           <div className="md:col-span-6">
             <h2 className="mb-8 text-headline-xl font-extrabold text-on-surface">ADITYA</h2>
             <p className="mb-12 max-w-sm font-mono text-base leading-relaxed text-on-surface-variant">
-              Engineer by training. Founder by nature. AI by obsession. Available for high-stakes technical collaborations.
+              Engineer by training. Founder of Vidorahub by nature. Full-stack AI by obsession. Available for high-stakes technical collaborations.
             </p>
             <p className="font-mono text-sm uppercase tracking-widest text-primary/60">(c) 2024 ADITYA. ENGINEERED FOR PRECISION.</p>
           </div>

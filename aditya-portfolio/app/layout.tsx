@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ADITYA | AI Engineer & Founder",
+  title: "ADITYA | Full Stack AI Engineer & Founder of Vidorahub",
   description:
-    "Portfolio of Aditya, a B.Tech CS engineer, AI engineer, and founder building agentic systems, RAG products, and scalable AI infrastructure.",
+    "Portfolio of Aditya, a B.Tech CS engineer, full stack AI engineer, and founder of Vidorahub building agentic systems, RAG products, and scalable AI infrastructure.",
 };
 
 export default function RootLayout({
